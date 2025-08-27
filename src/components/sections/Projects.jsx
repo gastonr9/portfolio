@@ -34,7 +34,7 @@ export const Projects = () => {
               descargar capturas del diseño como muestra visual.
             </p>
             <div className="flex flex-wrap gap-2 mb-4">
-              {["ReactJs", "Vite", "TailwindCSS", "TypeScript", "Firebase"].map(
+              {["ReactJs", "Vite", "TailwindCSS", "TypeScript", "PostgreSQL"].map(
                 (tech, key) => (
                   <span
                     key={key}
