@@ -26,12 +26,12 @@ export const Projects = () => {
           <div className="p-6 rounded-xl border border-black/10 hover:-translate-y-1 hover:border-blue-500/30 dark:border-white/10 hover:shadow-[0_2px_8px_rgba(59,130,246,0.2)] transition">
             <h3 className="text-xl font-bold mb-2">Sublimo App</h3>
             <p className=" mb-4">
-              Sublimó es una plataforma web interactiva desarrollada para
-              facilitar la visualización de diseños personalizados aplicados
-              sobre productos como remeras, buzos, gorras y llaveros. Permite a
-              usuarios visualizar en tiempo real sus creaciones sobre modelos
-              3D, personalizar colores y fondos, añadir imágenes o texto, y
-              descargar capturas del diseño como muestra visual.
+              Sublimo es una plataforma web interactiva pensada para visualizar
+              diseños personalizados sobre productos como remeras, buzos, gorras
+              y llaveros. El proyecto permite previsualizar en tiempo real los
+              cambios de color, fondo, texto e imágenes, y ofrece una experiencia
+              más clara para clientes y marcas que quieren ver una muestra de su
+              producto antes de producirlo.
             </p>
             <div className="flex flex-wrap gap-2 mb-4">
               {["ReactJs", "Vite", "TailwindCSS", "TypeScript", "PostgreSQL"].map(

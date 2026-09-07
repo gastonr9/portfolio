@@ -28,11 +28,21 @@ export const Home = () => {
           </a>
         </div>
         <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-gray-800 dark:text-white bg-clip-text">
-          Hola, Soy Gaston
+          Hola, soy Gastón
         </h1>
         <p className="mt-6 max-w-lg tracking-tight text-xl text-gray-800 dark:text-gray-300 [&>strong]:text-blue-500 [&>strong]:font-semibold">
-          Soy un <strong>Desarrollador de Software</strong> que está dando sus primeros pasos en la creación de sitios web. He realizado un proyecto propio y sigo aprendiendo para crecer en el área. Desde Santa Fe, Argentina.
+          Soy un <strong>Desarrollador Fullstack</strong> con experiencia en WordPress, JavaScript/TypeScript, React.js, Node.js y herramientas de inteligencia artificial aplicadas al desarrollo y al diseño digital. También cuento con experiencia previa en soporte de sistemas, migración de datos y diseño gráfico, con foco en construir soluciones web funcionales y bien pensadas.
         </p>
+        <div className="flex flex-wrap gap-2 mt-6">
+          {['WordPress', 'React', 'JavaScript', 'TypeScript', 'Node.js', 'PHP', 'IA'].map((tag) => (
+            <span
+              key={tag}
+              className="bg-blue-500/10 text-blue-600 dark:text-blue-300 px-3 py-1 rounded-full text-xs font-medium border border-blue-200 dark:border-blue-500/30"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
         <nav className="flex flex-wrap gap-4 mt-8">
           <a
             onClick={handleEmail}
