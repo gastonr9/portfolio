@@ -1,49 +1,71 @@
 import { useState, useEffect, useRef } from "react";
 
 const ThemeToggle = () => {
-  const [theme, setTheme] = useState("system"); // Estado inicial
-  const [isMenuOpen, setIsMenuOpen] = useState(false); // Estado del menú
-  const menuRef = useRef(null); // Referencia al menú
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = window.localStorage.getItem("theme");
+    return savedTheme === "light" || savedTheme === "dark"
+      ? savedTheme
+      : "system";
+  });
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+  const toggleButtonRef = useRef(null);
 
   useEffect(() => {
-    // Obtener el tema guardado en localStorage o usar el del sistema
-    const savedTheme = localStorage.getItem("theme") || "system";
-    setTheme(savedTheme);
-    applyTheme(savedTheme);
-
-    // Cerrar el menú al hacer clic fuera
-    const handleClickOutside = (event) => {
+    const handlePointerDown = (event) => {
       if (menuRef.current && !menuRef.current.contains(event.target)) {
         setIsMenuOpen(false);
       }
     };
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsMenuOpen(false);
+        toggleButtonRef.current?.focus();
+      }
+    };
 
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
-  const applyTheme = (selectedTheme) => {
-    if (selectedTheme === "dark") {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-    } else if (selectedTheme === "light") {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-    } else {
-      // Modo "system"
-      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-      }
-      localStorage.setItem("theme", "system");
+  useEffect(() => {
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+    const useDarkTheme =
+      theme === "dark" || (theme === "system" && systemTheme.matches);
+    document.documentElement.classList.toggle("dark", useDarkTheme);
+
+    if (theme !== "system") {
+      return;
     }
+
+    const handleSystemThemeChange = (event) => {
+      document.documentElement.classList.toggle("dark", event.matches);
+    };
+
+    systemTheme.addEventListener("change", handleSystemThemeChange);
+    return () =>
+      systemTheme.removeEventListener("change", handleSystemThemeChange);
+  }, [theme]);
+
+  const applyTheme = (selectedTheme) => {
+    const systemPrefersDark = window.matchMedia(
+      "(prefers-color-scheme: dark)"
+    ).matches;
+    const useDarkTheme =
+      selectedTheme === "dark" ||
+      (selectedTheme === "system" && systemPrefersDark);
+    document.documentElement.classList.toggle("dark", useDarkTheme);
+    window.localStorage.setItem("theme", selectedTheme);
   };
 
   const toggleTheme = (newTheme) => {
     setTheme(newTheme);
     applyTheme(newTheme);
-    setIsMenuOpen(false); // Cierra el menú al seleccionar un tema
+    setIsMenuOpen(false);
   };
 
   return (
@@ -51,14 +73,19 @@ const ThemeToggle = () => {
       className="relative transition text-gray-600 dark:text-white py-2 pr-0.5"
       ref={menuRef}
     >
-      {/* Botón para abrir/cerrar el menú */}
       <button
-        className="appearance-none border-none flex hover:scale-90 scale-70 stroke-[2.5] hover:stroke-2 transition"
-        onClick={() => setIsMenuOpen(!isMenuOpen)}
+        ref={toggleButtonRef}
+        type="button"
+        aria-label="Cambiar tema"
+        aria-expanded={isMenuOpen}
+        aria-controls="theme-menu"
+        className="flex min-h-11 min-w-11 items-center justify-center rounded-full transition hover:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700 motion-reduce:transform-none"
+        onClick={() => setIsMenuOpen((isOpen) => !isOpen)}
       >
-        {/* Íconos SVG en línea */}
         {theme === "light" && (
           <svg
+            aria-hidden="true"
+            focusable="false"
             xmlns="http://www.w3.org/2000/svg"
             width="24"
             height="24"
@@ -77,6 +104,8 @@ const ThemeToggle = () => {
 
         {theme === "dark" && (
           <svg
+            aria-hidden="true"
+            focusable="false"
             xmlns="http://www.w3.org/2000/svg"
             width="24"
             height="24"
@@ -95,6 +124,8 @@ const ThemeToggle = () => {
 
         {theme === "system" && (
           <svg
+            aria-hidden="true"
+            focusable="false"
             xmlns="http://www.w3.org/2000/svg"
             width="24"
             height="24"
@@ -114,33 +145,29 @@ const ThemeToggle = () => {
         )}
       </button>
 
-      {/* Menú desplegable */}
-      {isMenuOpen && (
-        <div className="absolute top-10 right-0 text-sm p-1 min-w-[8rem] rounded-md border border-gray-100 bg-white/90 dark:bg-gray-900/90 dark:border-gray-500/20 shadow-lg backdrop-blur-md">
-          <ul className="flex flex-col m-0 p-0 text-gray-600 dark:text-white">
-            <li
-              className="px-2 py-1.5 cursor-pointer hover:bg-neutral-400/40 dark:hover:bg-gray-500/50 rounded-sm flex items-center gap-2"
-              onClick={() => toggleTheme("light")}
-            >
-              Light
-            </li>
-
-            <li
-              className="px-2 py-1.5 cursor-pointer hover:bg-neutral-400/40 dark:hover:bg-gray-500/50 rounded-sm flex items-center gap-2"
-              onClick={() => toggleTheme("dark")}
-            >
-              Dark
-            </li>
-
-            <li
-              className="px-2 py-1.5 cursor-pointer hover:bg-neutral-400/40 dark:hover:bg-gray-500/50 rounded-sm flex items-center gap-2"
-              onClick={() => toggleTheme("system")}
-            >
-              System
-            </li>
-          </ul>
-        </div>
-      )}
+      <div
+        id="theme-menu"
+        role="group"
+        aria-label="Tema de color"
+        hidden={!isMenuOpen}
+        className="absolute top-12 right-0 min-w-[8rem] rounded-md border border-gray-200 bg-white p-1 text-sm text-gray-800 shadow-lg dark:border-gray-500/20 dark:bg-gray-900 dark:text-white"
+      >
+        {[
+          ["light", "Claro"],
+          ["dark", "Oscuro"],
+          ["system", "Sistema"],
+        ].map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={theme === value}
+            className="flex min-h-11 w-full items-center rounded-sm px-2 py-1.5 text-left hover:bg-neutral-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700 dark:hover:bg-gray-700"
+            onClick={() => toggleTheme(value)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
     </div>
   );
 };

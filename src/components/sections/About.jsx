@@ -38,12 +38,15 @@ export const About = () => {
     <section
       id="sobre-mi"
       data-section="sobre-mi"
+      aria-labelledby="about-title"
       className="flex  max-w-5xl  mx-auto 
         h-full relative pt-25 pb-60"
     >
       <div className=" mx-auto px-4">
-        <h2 className="flex items-center mb-6 text-3xl font-semibold gap-x-1 text-black/80 dark:text-white ">
+        <h2 id="about-title" className="flex items-center mb-6 text-3xl font-semibold gap-x-1 text-black/80 dark:text-white ">
           <svg
+            aria-hidden="true"
+            focusable="false"
             className="size-6"
             xmlns="http://www.w3.org/2000/svg"
             width="24"
@@ -91,7 +94,7 @@ export const About = () => {
                 {frontendSkills.map((tech, key) => (
                   <span
                     key={key}
-                    className="bg-blue-500/10 text-blue-500 px-3 py-1 rounded-full text-sm hover:bg-blue-500/20 hover:shadow-[0_2px_8px_rgba(59,130,2246,0.2)] transition"
+                    className="bg-blue-500/10 text-blue-700 dark:text-blue-300 px-3 py-1 rounded-full text-sm hover:bg-blue-500/20 hover:shadow-[0_2px_8px_rgba(59,130,246,0.2)] transition"
                   >
                     {tech}
                   </span>
@@ -104,7 +107,7 @@ export const About = () => {
                 {backendSkills.map((tech, key) => (
                   <span
                     key={key}
-                    className="bg-blue-500/10 text-blue-500 px-3 py-1 rounded-full text-sm hover:bg-blue-500/20 hover:shadow-[0_2px_8px_rgba(59,130,2246,0.2)] transition"
+                    className="bg-blue-500/10 text-blue-700 dark:text-blue-300 px-3 py-1 rounded-full text-sm hover:bg-blue-500/20 hover:shadow-[0_2px_8px_rgba(59,130,246,0.2)] transition"
                   >
                     {tech}
                   </span>
@@ -117,7 +120,7 @@ export const About = () => {
                 {designSkills.map((tech, key) => (
                   <span
                     key={key}
-                    className="bg-blue-500/10 text-blue-500 px-3 py-1 rounded-full text-sm hover:bg-blue-500/20 hover:shadow-[0_2px_8px_rgba(59,130,2246,0.2)] transition"
+                    className="bg-blue-500/10 text-blue-700 dark:text-blue-300 px-3 py-1 rounded-full text-sm hover:bg-blue-500/20 hover:shadow-[0_2px_8px_rgba(59,130,246,0.2)] transition"
                   >
                     {tech}
                   </span>
@@ -130,7 +133,7 @@ export const About = () => {
                 {[...officeSkills, ...softSkills].map((tech, key) => (
                   <span
                     key={key}
-                    className="bg-blue-500/10 text-blue-500 px-3 py-1 rounded-full text-sm hover:bg-blue-500/20 hover:shadow-[0_2px_8px_rgba(59,130,2246,0.2)] transition"
+                    className="bg-blue-500/10 text-blue-700 dark:text-blue-300 px-3 py-1 rounded-full text-sm hover:bg-blue-500/20 hover:shadow-[0_2px_8px_rgba(59,130,246,0.2)] transition"
                   >
                     {tech}
                   </span>
@@ -143,6 +146,8 @@ export const About = () => {
           <div className="p-6 rounded-xl border border-black/10 hover:-translate-y-1 hover:border-blue-500/30 dark:border-white/10 hover:shadow-[0_2px_8px_rgba(59,130,246,0.2)] transition">
             <h3 className="flex  mb-6 text-xl font-semibold gap-x-3 text-black/80 dark:text-white ">
               <svg
+                aria-hidden="true"
+                focusable="false"
                 xmlns="http://www.w3.org/2000/svg"
                 width="27"
                 height="27"
@@ -175,6 +180,8 @@ export const About = () => {
           <div className="p-6 rounded-xl border border-black/10 hover:-translate-y-1 hover:border-blue-500/30 dark:border-white/10 hover:shadow-[0_2px_8px_rgba(59,130,246,0.2)] transition">
             <h3 className="flex  mb-6 text-xl font-semibold gap-x-3 text-black/80 dark:text-white ">
               <svg
+                aria-hidden="true"
+                focusable="false"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
                 height="24"

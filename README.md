@@ -1,2 +1,23 @@
 # Portfolio Personal
-Este repositorio contiene un hermoso portafolio personal con capacidad de respuesta creado con React, Vite y TailwindCSS. El proyecto muestra técnicas de desarrollo web modernas, incluidas animaciones fluidas, diseños con capacidad de respuesta y componentes de interfaz de usuario interactivos.
+
+Portfolio personal desarrollado con React, Vite y Tailwind CSS.
+
+## Desarrollo
+
+Requiere Node.js y npm.
+
+```sh
+npm install
+npm run dev
+```
+
+## Validación y despliegue
+
+```sh
+npm run lint
+npm run build
+npm run deploy
+```
+
+El despliegue publica `dist/` en la rama `gh-pages` para
+`https://gastonr9.github.io/portfolio/`.
